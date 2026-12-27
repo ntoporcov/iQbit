@@ -130,14 +130,16 @@ const Home = () => {
   };
 
   const { mutate: attemptAddTorrent, isLoading: attemptAddLoading } = useMutation(
-    async (opts: { autoTmm?: boolean, payload?: string | File | File[], downloadFolder?: string }) => {
+    async (opts: { autoTmm?: boolean, payload?: string | File | File[], category?: string, downloadFolder?: string }) => {
+      const category = opts.category || "";
+      const downloadFolder = opts.downloadFolder || "";
       if (!!textArea) {
-        return await TorrClient.addTorrent("urls", textArea);
+        return await TorrClient.addTorrent("urls", textArea, category, downloadFolder);
       } else {
         if (Array.isArray(opts.payload)) {
-          return await Promise.all(opts.payload.map((file) => TorrClient.addTorrent("torrents", file, "", opts.downloadFolder)));
+          return await Promise.all(opts.payload.map((file) => TorrClient.addTorrent("torrents", file, category, downloadFolder)));
         } else {
-          return await TorrClient.addTorrent("torrents", opts.payload as File);
+          return await TorrClient.addTorrent("torrents", opts.payload as File, category, downloadFolder);
         }
       }
     },
@@ -387,7 +389,7 @@ const Home = () => {
                 colorScheme={"blue"}
                 mt={16}
                 onClick={() =>
-                  attemptAddTorrent({ autoTmm: settings?.auto_tmm_enabled, downloadFolder, payload: !!textArea ? textArea : files })
+                  attemptAddTorrent({ autoTmm: settings?.auto_tmm_enabled, category: selectedCategory, downloadFolder, payload: !!textArea ? textArea : files })
                 }
               >
                 {"Add Torrent"}
