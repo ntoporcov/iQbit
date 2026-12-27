@@ -91,9 +91,9 @@ const TorrentDownloadBox = ({
       rounded={6}
       alignItems={"center"}
       gap={3}
-      wrap={{ base: "wrap", lg: "nowrap" }}
+      wrap={"wrap"}
     >
-      <Box flexGrow={2}>
+      <Box flex={"1 1 auto"}>
         {title && (
           <Heading wordBreak={"break-all"} size={"md"} mb={2}>
             {title}
@@ -102,7 +102,7 @@ const TorrentDownloadBox = ({
         {children}
       </Box>
       <LightMode>
-        <Flex width="100%">
+        <Flex flex={"1 0 auto"} minW={32} width={{ base: "100%", lg: "auto" }}>
           <ButtonGroup isAttached width={!isLarge ? "100%" : undefined} flexGrow={1}>
             <Button
               minW={32}
