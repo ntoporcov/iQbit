@@ -169,7 +169,7 @@ export const TorrClient = {
   setTorrentCategory: async (hash = "", category = "") => {
     return await APICall.post(
       "torrents/setCategory",
-      `hashes=${hash}&category=${category}`
+      `hashes=${hash}&category=${encodeURIComponent(category)}`
     );
   },
 
